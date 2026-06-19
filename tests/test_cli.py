@@ -1,4 +1,5 @@
 from pathlib import Path
+import subprocess
 import sys
 
 from bayesgraph_optimizer.cli import main
@@ -57,3 +58,25 @@ def test_run_llm_cli_reports_missing_configuration(monkeypatch, tmp_path, capsys
     )
     assert result == 1
     assert "Missing Gemini API key" in capsys.readouterr().err
+
+
+def test_visualize_cli_subprocess_has_clean_stderr(tmp_path):
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "bayesgraph_optimizer.cli",
+            "visualize",
+            "--benchmark",
+            "volcano",
+            "--output",
+            str(tmp_path),
+            "--dpi",
+            "80",
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0
+    assert "Could not save font_manager cache" not in result.stderr

@@ -2,8 +2,14 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Mapping
+
+_mpl_config_dir = Path(tempfile.gettempdir()) / "bayesgraph_optimizer_matplotlib"
+_mpl_config_dir.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", str(_mpl_config_dir))
 
 import matplotlib
 

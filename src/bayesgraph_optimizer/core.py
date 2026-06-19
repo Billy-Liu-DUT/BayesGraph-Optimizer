@@ -32,9 +32,9 @@ def build_kernel(config: Mapping[str, Any] | None):
     kernel_name = str(config.get("name", "matern")).lower()
     params = config.get("params", {}) or {}
     if kernel_name == "matern":
-        return ConstantKernel(1.0) * Matern(length_scale=1.0, nu=params.get("nu", 2.5))
+        return ConstantKernel(1.0) * Matern(length_scale=1.0, length_scale_bounds=(1e-8, 1e5), nu=params.get("nu", 2.5))
     if kernel_name == "rbf":
-        return ConstantKernel(1.0) * RBF(length_scale=1.0)
+        return ConstantKernel(1.0) * RBF(length_scale=1.0, length_scale_bounds=(1e-8, 1e5))
     raise ValueError(f"Unknown kernel name: {kernel_name}")
 
 
@@ -68,7 +68,7 @@ def fit_gp_and_get_posterior(
 
     keys, _ = _bounds_keys_and_array(bounds)
     x_sample, y_sample = _history_to_arrays(history, keys)
-    gp = GaussianProcessRegressor(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=2)
+    gp = GaussianProcessRegressor(kernel=kernel, alpha=1e-6, normalize_y=True, optimizer=None)
     gp.fit(x_sample, y_sample)
 
     grid_axes = [np.linspace(bounds[key][0], bounds[key][1], grid_resolution) for key in keys]
@@ -132,7 +132,7 @@ class ClassicalBayesianOptimizer:
         for _ in range(n_iterations):
             kernel = build_kernel(self.kernel_config)
             x_sample, y_sample = _history_to_arrays(self.history, self.keys)
-            gp = GaussianProcessRegressor(kernel=kernel, alpha=1e-6, normalize_y=True, n_restarts_optimizer=2)
+            gp = GaussianProcessRegressor(kernel=kernel, alpha=1e-6, normalize_y=True, optimizer=None)
             gp.fit(x_sample, y_sample)
             next_point_array = self._propose_next_point(gp)
             self._evaluate(next_point_array, source="classical_bo")
