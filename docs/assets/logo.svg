@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-labelledby="title desc">
+  <title id="title">BayesGraph-Optimizer logo</title>
+  <desc id="desc">A graph network over Bayesian contour bands with an optimization star marker.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#102033"/>
+      <stop offset="1" stop-color="#18384a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#51d6a5"/>
+      <stop offset="1" stop-color="#f2c14e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="260" rx="32" fill="url(#bg)"/>
+  <g transform="translate(50 34)">
+    <path d="M38 142 C92 42, 178 42, 232 142 S372 242, 426 142" fill="none" stroke="#244e63" stroke-width="20" opacity="0.65"/>
+    <path d="M56 142 C103 70, 167 70, 214 142 S319 214, 366 142" fill="none" stroke="#32708a" stroke-width="12" opacity="0.75"/>
+    <path d="M82 142 C119 101, 151 101, 188 142 S260 183, 298 142" fill="none" stroke="#4ba3a5" stroke-width="7" opacity="0.9"/>
+    <line x1="92" y1="70" x2="176" y2="112" stroke="#d6f5eb" stroke-width="5" stroke-linecap="round"/>
+    <line x1="176" y1="112" x2="278" y2="72" stroke="#d6f5eb" stroke-width="5" stroke-linecap="round"/>
+    <line x1="176" y1="112" x2="330" y2="156" stroke="#d6f5eb" stroke-width="5" stroke-linecap="round"/>
+    <line x1="92" y1="70" x2="126" y2="176" stroke="#d6f5eb" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="92" cy="70" r="16" fill="#51d6a5" stroke="#f7fff8" stroke-width="5"/>
+    <circle cx="176" cy="112" r="18" fill="#51d6a5" stroke="#f7fff8" stroke-width="5"/>
+    <circle cx="278" cy="72" r="16" fill="#51d6a5" stroke="#f7fff8" stroke-width="5"/>
+    <circle cx="126" cy="176" r="15" fill="#51d6a5" stroke="#f7fff8" stroke-width="5"/>
+    <circle cx="330" cy="156" r="20" fill="#f2c14e" stroke="#fff8dd" stroke-width="5"/>
+    <path d="M330 112 L340 142 L372 142 L346 160 L356 191 L330 172 L304 191 L314 160 L288 142 L320 142 Z" fill="#f2c14e" stroke="#fff8dd" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <text x="480" y="112" fill="#f7fff8" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700">BayesGraph</text>
+  <text x="480" y="166" fill="url(#accent)" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="650">Optimizer</text>
+  <text x="482" y="204" fill="#c7d9df" font-family="Segoe UI, Arial, sans-serif" font-size="18">LLM-guided Bayesian optimization with inspectable state</text>
+</svg>
