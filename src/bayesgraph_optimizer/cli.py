@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Sequence
 
@@ -37,6 +38,16 @@ def build_parser() -> argparse.ArgumentParser:
     classical.add_argument("--seed", type=int, default=7, help="Random seed.")
     classical.add_argument("--output", default="demo/optimization_results", help="Output directory.")
     classical.add_argument("--dpi", type=int, default=150, help="Trace image DPI.")
+
+    llm = subparsers.add_parser("run-llm", help="Run LLM-guided BayesGraph optimization.")
+    _add_benchmark_arg(llm)
+    llm.add_argument("--iterations", type=int, default=10, help="Number of LLM-guided iterations.")
+    llm.add_argument("--initial", type=int, default=5, help="Number of LLM-proposed initial samples.")
+    llm.add_argument("--kernel", choices=["matern", "rbf"], default="matern", help="GP kernel.")
+    llm.add_argument("--model", default="gemini-2.5-pro", help="Gemini model name.")
+    llm.add_argument("--api-key-env", default="GEMINI_API_KEY", help="Environment variable containing the API key.")
+    llm.add_argument("--output", default="demo/llm_runs", help="Output directory.")
+    llm.add_argument("--no-plots", action="store_true", help="Skip trace image generation.")
 
     return parser
 
@@ -105,6 +116,30 @@ def _cmd_run_classical(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_run_llm(args: argparse.Namespace) -> int:
+    from .llm import GeminiClient, LLMConfigurationError
+    from .runner import LLMGuidedRunner
+
+    try:
+        client = GeminiClient(model_name=args.model, api_key_env=args.api_key_env)
+        runner = LLMGuidedRunner(
+            benchmark_name=args.benchmark,
+            llm_client=client,
+            output_dir=args.output,
+            n_initial=args.initial,
+            n_iterations=args.iterations,
+            kernel_config={"name": args.kernel, "params": {"nu": 2.5} if args.kernel == "matern" else {}},
+            create_plots=not args.no_plots,
+        )
+        summary = runner.run()
+    except LLMConfigurationError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(summary.graph_path)
+    print(f"best_value={summary.best_value:.6f}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -114,6 +149,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_visualize(args)
     if args.command == "run-classical":
         return _cmd_run_classical(args)
+    if args.command == "run-llm":
+        return _cmd_run_llm(args)
     parser.error(f"Unknown command: {args.command}")
     return 2
 

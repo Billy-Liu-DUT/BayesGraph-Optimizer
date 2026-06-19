@@ -38,3 +38,22 @@ def test_run_classical_cli_writes_outputs(tmp_path):
     ) == 0
     assert (Path(tmp_path) / "classical_volcano_summary.json").exists()
     assert (Path(tmp_path) / "classical_volcano_trace.png").exists()
+
+
+def test_run_llm_cli_reports_missing_configuration(monkeypatch, tmp_path, capsys):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    result = main(
+        [
+            "run-llm",
+            "--benchmark",
+            "volcano",
+            "--iterations",
+            "1",
+            "--initial",
+            "3",
+            "--output",
+            str(tmp_path),
+        ]
+    )
+    assert result == 1
+    assert "Missing Gemini API key" in capsys.readouterr().err
