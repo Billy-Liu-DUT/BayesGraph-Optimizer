@@ -1,0 +1,40 @@
+from pathlib import Path
+import sys
+
+from bayesgraph_optimizer.cli import main
+
+
+def test_cli_import_does_not_load_matplotlib_for_lightweight_commands():
+    assert "matplotlib" not in sys.modules
+
+
+def test_list_benchmarks_cli(capsys):
+    assert main(["list-benchmarks"]) == 0
+    output = capsys.readouterr().out
+    assert "photochemical" in output
+    assert "volcano" in output
+
+
+def test_visualize_cli_writes_png(tmp_path):
+    assert main(["visualize", "--benchmark", "volcano", "--output", str(tmp_path), "--dpi", "80"]) == 0
+    assert (Path(tmp_path) / "benchmark_volcano.png").exists()
+
+
+def test_run_classical_cli_writes_outputs(tmp_path):
+    assert main(
+        [
+            "run-classical",
+            "--benchmark",
+            "volcano",
+            "--iterations",
+            "1",
+            "--initial",
+            "3",
+            "--output",
+            str(tmp_path),
+            "--seed",
+            "5",
+        ]
+    ) == 0
+    assert (Path(tmp_path) / "classical_volcano_summary.json").exists()
+    assert (Path(tmp_path) / "classical_volcano_trace.png").exists()
