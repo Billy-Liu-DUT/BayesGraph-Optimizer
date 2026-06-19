@@ -15,7 +15,7 @@ dist/
 .env.*
 *.log
 tmp_visual_check/
-run_visuals_*/
-*_bayes_graph.json
-optimization_results/
-benchmark_visuals/
+/run_visuals_*/
+/*_bayes_graph.json
+/optimization_results/
+/benchmark_visuals/
